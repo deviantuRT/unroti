@@ -1,9 +1,8 @@
 @font-face{font-family:"Familjen Grotesk";font-weight:400;font-display:swap;src:url(../fonter/familjen-grotesk-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Familjen Grotesk";font-weight:500;font-display:swap;src:url(../fonter/familjen-grotesk-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"Familjen Grotesk";font-weight:600;font-display:swap;src:url(../fonter/familjen-grotesk-latin-600-normal.woff2) format("woff2")}
-/* Kväll är grundläget. Dag slås på med lampknappen. */
-:root{--bg:#1b110a;--text:#fbeedd;--dov:#cdb7a2;--yta:#2a1c12;--lampa:#ffa63d;--pa-lampa:#1b110a;--linje:#5a4636;--falt:#2a1c12;--faltkant:#927a65;--gron:var(--lampa);--rund:4px;color-scheme:dark}
-:root[data-ljus=dag]{--bg:#e4dadf;--text:#21171a;--dov:#5b4b51;--yta:#f3edf0;--lampa:#21171a;--pa-lampa:#fff;--linje:#a8979f;--falt:#fff;--faltkant:#85737b;color-scheme:light}
+/* Sidan är alltid ljus. Lampknappen tänder bara lampan i bilderna. */
+:root{--bg:#e4dadf;--text:#21171a;--dov:#5b4b51;--yta:#f3edf0;--lampa:#21171a;--pa-lampa:#fff;--linje:#a8979f;--falt:#fff;--faltkant:#85737b;--gron:var(--lampa);--rund:4px;color-scheme:light}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -34,19 +33,19 @@ section.bredd{padding-block:clamp(56px,7vw,100px)}.sida{padding-block:clamp(32px
 .lank{background:none;border:0;padding:6px 0;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:inherit}
 .lampknapp{display:flex;align-items:center;gap:14px;background:none;border:0;padding:6px 0;font:inherit;color:inherit;cursor:pointer;min-height:48px}.lampknapp b{font-weight:600}
 .lampknapp i{position:relative;width:76px;height:42px;border-radius:21px;border:2px solid currentColor;flex:none}
-.lampknapp i::after{content:"";position:absolute;top:5px;left:39px;width:28px;height:28px;border-radius:14px;background:var(--lampa);transition:left .3s,background-color .5s}
-[data-ljus=dag] .lampknapp i::after{left:5px}
+.lampknapp i::after{content:"";position:absolute;top:5px;left:5px;width:28px;height:28px;border-radius:14px;background:var(--lampa);transition:left .3s,background-color .5s}
+[data-tand=ja] .lampknapp i{background:#ffd9a0}[data-tand=ja] .lampknapp i::after{left:39px;background:#e07b00}
 
 .par-bild{position:relative;display:block;overflow:hidden}
 .par-bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.par-bild .tand{transition:opacity .7s}[data-ljus=dag] .par-bild .tand{opacity:0}
+.par-bild .tand{opacity:0;transition:opacity .7s}[data-tand=ja] .par-bild .tand{opacity:1}
 
-.hjalte{display:grid;grid-template-columns:1fr 1fr;min-height:min(820px,92vh)}
+.hjalte{display:grid;grid-template-columns:1fr 1fr;align-items:center;max-width:1440px;margin-inline:auto;width:100%;padding-right:clamp(20px,4vw,56px)}
 .hjalte>div:first-child{padding:clamp(28px,4vw,56px) clamp(20px,4vw,56px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .hjalte h1{font-size:clamp(3rem,6.6vw,5.75rem);line-height:.98;letter-spacing:-.04em;margin-bottom:.32em}
 .ingress{font-size:clamp(1.2rem,1.7vw,1.4rem);max-width:27em;margin-bottom:1.5em}
 .hjalte .knappar{align-items:center;margin:0}
-.hjalte .par-bild{min-height:440px}
+.hjalte .par-bild{aspect-ratio:3/4;width:min(100%,600px,max(330px,60vh));justify-self:end;border-radius:var(--rund)}
 
 .vad{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);align-items:center}
 .vad p{max-width:32em}.vad .stor-text{font-size:clamp(1.2rem,1.7vw,1.4rem)}
@@ -106,7 +105,7 @@ footer li a{text-decoration:none}footer li a:hover{text-decoration:underline}
 .qr svg{color-scheme:light}
 
 @media(max-width:820px){
-.hjalte,.vad,.produkt,.bestall,.fakta{grid-template-columns:1fr}.hjalte{min-height:0}.hjalte .par-bild{min-height:0;aspect-ratio:1/1}
+.hjalte,.vad,.produkt,.bestall,.fakta{grid-template-columns:1fr}.hjalte{padding-right:0}.hjalte .par-bild{width:100%;border-radius:0}
 .skal,.stegen,.inlagg{grid-template-columns:1fr}.fot{grid-template-columns:1fr 1fr}.fot>:first-child{grid-column:1/-1}
 .fonster{grid-template-columns:1fr 1fr}.fonster img:nth-child(3){display:none}.fonster img{height:62vw}
 .swish{grid-template-columns:1fr}.qr{max-width:210px}.huvud nav{gap:0 18px}

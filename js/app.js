@@ -49,16 +49,15 @@
     return { varor: varor, procent: procent, rabatt: rabatt, efter: efter, frakt: frakt, total: frakt === null ? null : efter + frakt };
   }
 
-  // ---------- Dag och kväll ----------
+  // ---------- Tänd och släck lampan i bilderna ----------
   var ROTEL = document.documentElement;
   function visaLjus() {
-    var dag = ROTEL.dataset.ljus === "dag";
-    $$("[data-lampa]").forEach(function (k) { $("b", k).textContent = dag ? "Tänd lampan" : "Släck lampan"; });
+    var tand = ROTEL.dataset.tand === "ja";
+    $$("[data-lampa]").forEach(function (k) { $("b", k).textContent = tand ? "Släck lampan" : "Tänd lampan"; });
   }
   document.addEventListener("click", function (e) {
     if (!e.target.closest("[data-lampa]")) return;
-    ROTEL.dataset.ljus = ROTEL.dataset.ljus === "dag" ? "kvall" : "dag";
-    try { localStorage.setItem("unroti-ljus", ROTEL.dataset.ljus); } catch (x) { /* privat läge */ }
+    ROTEL.dataset.tand = ROTEL.dataset.tand === "ja" ? "nej" : "ja";
     visaLjus();
   });
   function par(p) {
@@ -244,8 +243,10 @@
   };
 
   var topp = $("#rabattrad");
-  topp.hidden = !S.rabatter.length;
-  if (S.rabatter.length) topp.firstElementChild.textContent = S.rabatter.map(function (r) { return r.procent + " % rabatt från " + kr(r.fran); }).join(", ");
+  var erbjudanden = S.rabatter.map(function (r) { return r.procent + " % rabatt från " + kr(r.fran); });
+  if (S.friFraktAntal) erbjudanden.unshift("Fri frakt från " + S.friFraktAntal + " lampor");
+  topp.hidden = !erbjudanden.length;
+  if (erbjudanden.length) topp.firstElementChild.textContent = erbjudanden.join(", ");
   $$("[data-epost]").forEach(function (a) { a.textContent = S.epost; a.href = "mailto:" + S.epost; });
   var meny = $("#menyknapp");
   if (meny) meny.onclick = function () {
