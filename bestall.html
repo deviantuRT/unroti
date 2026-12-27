@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="sv" data-ljus="kvall">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Din beställning – unroti</title>
+<meta name="description" content="Skicka din beställning till unroti via mail.">
+<link rel="canonical" href="https://unroti.se/bestall">
+<link rel="icon" href="bilder/ikon.jpg">
+<script>try{if(localStorage.getItem("unroti-ljus")==="dag")document.documentElement.dataset.ljus="dag"}catch(e){}</script>
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body data-rot="">
+<a class="hoppa" href="#innehall">Hoppa till innehållet</a>
+<div class="topp-rad" id="rabattrad"><a href="index.html#kop-ruta">10 % rabatt från 600 kr, 20 % från 1 200 kr</a></div>
+<header class="huvud bredd"><a class="logga" href="index.html" aria-label="unroti, till startsidan"></a><nav aria-label="Huvudmeny"><a href="index.html#kop-ruta">Färger</a><a href="index.html#montering">Montering</a><a href="pages/faq.html">Frågor</a><a href="bestall.html" aria-current=page class="korglank">Beställning <span data-antal hidden></span></a></nav></header>
+<main id="innehall">
+<div class="bredd sida"><div id="steg1"><h1>Din beställning</h1>
+<p id="tom" hidden>Du har inte valt något än. <a href="index.html#kop-ruta">Välj din Honey Coil</a></p>
+<div class="bestall" id="fylld" hidden><div><ul id="korg"></ul><dl id="summa"></dl></div>
+<form id="bestallning"><h2>Leverans</h2>
+<label class="falt">Namn<input name="namn" type="text" autocomplete="name" required></label>
+<div class="par"><label class="falt">E-post<input name="epost" type="email" autocomplete="email" required></label><label class="falt">Mobilnummer<input name="telefon" type="tel" autocomplete="tel" required></label></div>
+<label class="falt">Gatuadress<input name="adress" type="text" autocomplete="street-address" required></label>
+<div class="par post"><label class="falt">Postnummer<input name="postnr" type="text" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{3} ?[0-9]{2}" title="Fem siffror" required></label><label class="falt">Ort<input name="ort" type="text" autocomplete="address-level2" required></label></div>
+<label class="falt">Meddelande (valfritt)<textarea name="meddelande" rows="3" maxlength="600"></textarea></label>
+<label class="kryss"><input type="checkbox" name="villkor" required><span>Jag har läst <a href="villkor.html" target="_blank">köpvillkoren</a>, även om ångerrätt och personuppgifter.</span></label>
+<button class="knapp" id="skicka">Beställ med betalningsskyldighet</button><p id="fel" role="alert"></p></form></div></div>
+<div class="smal-sida" id="klar" hidden></div></div>
+</main>
+<footer><div class="fot bredd">
+<div><p class="stor-mail"><a data-epost href="mailto:kontakt@unroti.se">kontakt@unroti.se</a></p><p>unroti, Viuddsvägen 41, 605 97 Norrköping</p></div>
+<div><h2>Handla</h2><ul><li><a href="villkor.html">Köpvillkor och frakt</a></li><li><a href="angra.html">Ångra köp</a></li><li><a href="pages/contact.html">Kontakt</a></li><li><a href="villkor.html#personuppgifter">Personuppgifter</a></li></ul></div>
+<div><h2>Mer om unroti</h2><ul><li><a href="pages/blogg.html">Blogg</a></li><li><a href="https://www.instagram.com/unroti.hem/">Instagram</a></li><li><a href="https://www.facebook.com/unroti.hem">Facebook</a></li><li><a href="https://se.pinterest.com/unroti/">Pinterest</a></li></ul></div>
+</div></footer>
+<script src="js/installningar.js"></script>
+<script src="js/produkter.js"></script>
+<script src="js/qrcode.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
