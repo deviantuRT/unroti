@@ -43,7 +43,8 @@
     var varor = rader.reduce(function (a, r) { return a + radpris(r) * r.antal; }, 0);
     var procent = S.rabatter.reduce(function (h, r) { return varor >= r.fran ? Math.max(h, r.procent) : h; }, 0);
     var rabatt = Math.round(varor * procent / 100), efter = varor - rabatt;
-    var fri = S.fraktfrittFran !== null && efter >= S.fraktfrittFran;
+    var antal = rader.reduce(function (a, r) { return a + r.antal; }, 0);
+    var fri = !!S.friFraktAntal && antal >= S.friFraktAntal;
     var frakt = fri ? 0 : S.frakt;
     return { varor: varor, procent: procent, rabatt: rabatt, efter: efter, frakt: frakt, total: frakt === null ? null : efter + frakt };
   }

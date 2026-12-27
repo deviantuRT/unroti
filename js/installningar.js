@@ -12,9 +12,9 @@ window.INSTALLNINGAR = {
 
   // Fraktkostnad i kronor. Exempel: 59
   // Så länge det står null får kunden veta att du återkommer med totalsumman.
-  frakt: null,
-  // Fri frakt från detta belopp. null = aldrig fri frakt.
-  fraktfrittFran: 1000,
+  frakt: 59,
+  // Fri frakt från så här många lampor. null = aldrig fri frakt.
+  friFraktAntal: 6,
 
   // Mängdrabatt på hela beställningen. Skriv [] för att stänga av.
   rabatter: [
